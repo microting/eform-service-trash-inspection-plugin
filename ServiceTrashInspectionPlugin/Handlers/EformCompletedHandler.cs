@@ -144,7 +144,6 @@ public class eFormCompletedHandler : IHandleMessages<eFormCompleted>
 
                 string callbackCredentialPassword = _dbContext.PluginConfigurationValues.SingleOrDefault(x =>
                     x.Name == "TrashInspectionBaseSettings:CallbackCredentialPassword")?.Value;
-                Console.WriteLine("[DBG] callbackCredentialPassword is : " + callbackCredentialPassword);
 
                 string callbackCredentialAuthType = _dbContext.PluginConfigurationValues.SingleOrDefault(x =>
                     x.Name == "TrashInspectionBaseSettings:CallbackCredentialAuthType")?.Value;
