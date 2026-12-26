@@ -69,6 +69,7 @@ jobs:
       with:
         name: trash-inspection-service-container
         path: trash-inspection-service-container.tar
+        retention-days: 2
   trash-inspection-service-test:
     needs: [trash-inspection-service-build]
     runs-on: ubuntu-latest
