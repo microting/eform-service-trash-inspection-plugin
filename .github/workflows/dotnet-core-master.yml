@@ -13,8 +13,8 @@ jobs:
     steps:
     - name: 'Preparing debian-service checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
-        fetch-depth: 0
         repository: microting/eform-debian-service
         ref: stable
         path: eform-debian-service
@@ -32,19 +32,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: main
     - name: 'Preparing Frontend checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
-        fetch-depth: 0
         repository: microting/eform-debian-service
         ref: stable
         path: eform-debian-service
     - name: 'Preparing trash inspection checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
-        fetch-depth: 0
         repository: microting/eform-service-trash-inspection-plugin
         ref: stable
         path: eform-service-trash-inspection-plugin
@@ -53,10 +54,10 @@ jobs:
       run: echo ::set-output name=VERSION::$(cd main && git describe --abbrev=0 --tags | cut -d "v" -f 2)
     - name: Get the version
       id: get_version
-      run: echo ::set-output name=VERSION::$(cd eform-service-trash-inspection-plugin && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=VERSION::$(cd eform-service-trash-inspection-plugin && git describe --abbrev=0 --tags 2>/dev/null | cut -d "v" -f 2 | grep . || echo 0.0.0)
     - name: Get the service version
       id: get_service_version
-      run: echo ::set-output name=FRONTENDVERSION::$(cd eform-debian-service && git describe --abbrev=0 --tags | cut -d "v" -f 2)
+      run: echo ::set-output name=FRONTENDVERSION::$(cd eform-debian-service && git describe --abbrev=0 --tags 2>/dev/null | cut -d "v" -f 2 | grep . || echo 0.0.0)
     - name: Copy Docker file
       run: cp main/Dockerfile-service Dockerfile
     - name: Build the tagged Docker image
@@ -75,6 +76,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: main
     - name: Create docker network
@@ -119,6 +121,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
         path: main
     - name: Create docker network 🖧
@@ -133,8 +136,8 @@ jobs:
         docker run -d --hostname my-rabbit --name some-rabbit --network data -e RABBITMQ_DEFAULT_USER=admin -e RABBITMQ_DEFAULT_PASS=password rabbitmq:latest
     - name: 'Preparing trash inspection checkout'
       uses: actions/checkout@v4
+      timeout-minutes: 5
       with:
-        fetch-depth: 0
         repository: microting/eform-service-trash-inspection-plugin
         ref: stable
         path: eform-service-trash-inspection-plugin
